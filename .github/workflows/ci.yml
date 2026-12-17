@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+        with:
+          validate-wrappers: true
+      - run: install -D .github/gradle/maven-central-mirror.gradle ~/.gradle/init.d/maven-central-mirror.gradle
+      - run: python3 tools/lint.py && python3 tools/api.py
+      - run: |
+          python3 -m unittest discover -s tools/tests -t .
+          pipx run ruff==0.17.7 check --config tools/ruff.toml tools
+          pipx run ruff==0.17.7 format --check --config tools/ruff.toml tools
+      - run: ./gradlew :core:check -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64
+        working-directory: modern
+
+  adapter:
+    name: ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.8.9', '1.12.2', '1.16.5', '1.17.1', '1.18.2', '1.19.2', '1.19.4', '1.20.1', '1.20.4', '1.20.6', '1.21.1', '1.21.3', '1.21.4', '1.21.5', '1.21.8', '1.21.10', '1.21.11', '26.1', '26.2', '26.3']
+    env:
+      LEGACY: ${{ contains(fromJSON('["1.8.9", "1.12.2"]'), matrix.version) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ env.LEGACY == 'true' && '21' || '25' }}
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - run: install -D .github/gradle/maven-central-mirror.gradle ~/.gradle/init.d/maven-central-mirror.gradle
+      - if: env.LEGACY == 'true'
+        run: ./gradlew --configure-on-demand ":${{ matrix.version }}:compileJava"
+        working-directory: legacy
+      - if: env.LEGACY != 'true'
+        run: ./gradlew ":common:${{ matrix.version }}:compileJava"
+        working-directory: modern
