@@ -1,0 +1,14 @@
+// Compiles the adapter for one Minecraft version. Nothing is packed: each mod builds its copy into its own jar.
+def node = new Properties()
+rootProject.file("versions/${stonecutter.current.project}/gradle.properties").withInputStream { node.load(it) }
+def unobfuscated = stonecutter.eval(stonecutter.current.version, '>=26.1')
+apply plugin: unobfuscated ? 'dev.architectury.loom-no-remap' : 'dev.architectury.loom'
+
+dependencies {
+    minecraft "com.mojang:minecraft:$node.minecraft_version"
+    if (!unobfuscated) mappings loom.officialMojangMappings()
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of((node.java_version as String).toInteger()) } }
+sourceSets.main.java.srcDirs rootProject.file('../core/src/main/java'), rootProject.file('../core/src/harness/java')
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
