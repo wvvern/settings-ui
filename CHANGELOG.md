@@ -1,0 +1,21 @@
+# Changelog
+
+## 0.2.0
+
+Not released yet.
+
+- A new look, with six themes, for every window size: smooth text and icons, and boxes of square pixels, whatever the GUI scale is.
+- Pages are made of blocks, rows and controls. Every page of a mod must be written anew; `Block` and `Control` list them.
+- The menu fades in within a tenth of a second.
+- The inventory key closes the menu too, and every way to close it leads to the screen from which it was opened.
+- Every line and corner of the menu has one pixel size. `Canvas.pixel` is for the boxes that a mod draws itself.
+- A click anywhere on a row with a switch turns it.
+- `Page.bottom` keeps buttons in view below a long list, which then scrolls by itself.
+- A right click on a row, or Delete, resets it.
+- Gone: the page Changes, pictures of profiles, the scale and the opacity of the menu, and the old themes. A saved old theme becomes Tokyo Night, which is also the usual one now.
+- The window and what opens over it let 20 % of the game through, blurred. Where that is impossible they are opaque.
+- The first page shows the real icon of each mod, which is the file `<id>-icon.png` at the top of its jar.
+
+## 0.1.0
+
+Not released yet. The first version, for Albedo, Letterpress and Volume Mixer.
