@@ -2,8 +2,10 @@
 
 ## 0.2.0
 
-Not released yet.
-
+- Frosted Studio Glass styling across all six themes with brighter top outline borders, crisp surface hierarchy, and proportional slider knobs.
+- New modder APIs: `Block.notice`, `Page.sideTab`, `Page.tabAction`, `Row.subtitle`, `Row.tip`, `Row.disabled`, `Popup.askChecked`, `Popup.pasteChecked`, `Menu.sayError`, `Button.disabled`, and `Canvas.text` / `Canvas.textWidth`.
+- Eight new Lucide vector icons (`ALERT`, `FILTER`, `INFO`, `LOCK`, `MOON`, `REFRESH`, `STOP`, `SUN`) backed by a pure-Python SVG baker.
+- Hardened keyboard navigation, text selection/clipboard/undo editing, popup focus handling, disabled control state, and linear-time multiline wrapping.
 - A new look, with six themes, for every window size: smooth text and icons, and boxes of square pixels, whatever the GUI scale is.
 - Pages are made of blocks, rows and controls. Every page of a mod must be written anew; `Block` and `Control` list them.
 - The menu fades in within a tenth of a second.
