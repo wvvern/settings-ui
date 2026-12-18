@@ -486,7 +486,7 @@ class MenuTest {
     private int[] grounds() {
         menu.open("lamps", "blocks").time += 200;
         menu.frame();
-        return new int[] {menu.pixel(800, 70), menu.pixel(300, 640)};
+        return new int[] {menu.pixel(800, 120), menu.pixel(300, 640)};
     }
 
     @Test

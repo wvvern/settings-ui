@@ -16,6 +16,7 @@ public final class RowData implements Row {
     public final Text name;
     public final List<Control> controls;
     public String id, detail;
+    public Text subtitle, tip, disabledReason;
     public Icon icon;
     public Runnable open;
     public boolean chosen, quiet, wrong;
@@ -25,7 +26,7 @@ public final class RowData implements Row {
 
     public RowData(Text name, Control... controls) {
         this.name = name;
-        this.controls = Collections.unmodifiableList(Arrays.asList(controls));
+        this.controls = Collections.unmodifiableList(Arrays.asList(controls.clone()));
         this.id = name == null ? "" : idOf(name);
     }
 
@@ -57,8 +58,9 @@ public final class RowData implements Row {
 
     @Override
     public Row inside(Row... rows) {
-        inside = new ArrayList<>();
-        for (Row row : rows) inside.add((RowData) row);
+        List<RowData> copy = new ArrayList<>(rows.length);
+        for (Row row : rows) copy.add((RowData) row);
+        inside = Collections.unmodifiableList(copy);
         return this;
     }
 
@@ -67,6 +69,27 @@ public final class RowData implements Row {
         detail = technicalName;
         return this;
     }
+
+    @Override
+    public Row subtitle(Text line) {
+        subtitle = line;
+        return this;
+    }
+
+    @Override
+    public Row tip(Text words) {
+        tip = words;
+        return this;
+    }
+
+    @Override
+    public Row disabled(Text reason) {
+        disabledReason = reason;
+        return this;
+    }
+
+    /** Whether this row is locked from editing. */
+    public boolean isDisabled() { return disabledReason != null; }
 
     @Override
     public Row quiet() {

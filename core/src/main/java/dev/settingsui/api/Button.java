@@ -2,6 +2,7 @@ package dev.settingsui.api;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -34,7 +35,7 @@ public final class Button implements Control {
     }
 
     public static Button more(Button... entries) {
-        List<Button> all = new ArrayList<>(Arrays.asList(entries));
+        List<Button> all = Collections.unmodifiableList(new ArrayList<>(Arrays.asList(entries)));
         return opens(Text.of("settingsui.more"), () -> Popup.menu(all)).small(Icon.MORE);
     }
 
