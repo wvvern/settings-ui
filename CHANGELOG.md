@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Replace JMX MBean cross-mod sharing with loader-provided shared registries (`FabricLoader.getObjectShare()` on Fabric/Quilt, Mixin `IGlobalPropertyService` on NeoForge/Modern Forge, and `Launch.blackboard` on Legacy Forge).
+- Store `letters.bin` uncompressed so JAR deflate handles compression natively without runtime `GZIPInputStream`.
+- Replace `GameSurface`'s reflective `GuiRenderState` lookup with an explicit Mixin accessor hook on 1.21.6+.
+- Simplify internal menu layout, input, popup, and icon path helpers.
+
 ## 0.2.0
 
 - Frosted Studio Glass styling across all six themes with brighter top outline borders, crisp surface hierarchy, and proportional slider knobs.
