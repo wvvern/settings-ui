@@ -1,10 +1,10 @@
-"""bake.py [--icons | FOLDER]    writes icons.txt and (with FOLDER of Geist TTFs) letters.bin.
+"""bake.py [--icons | FOLDER]    writes icons.txt and (with FOLDER of Geist TTFs) uncompressed letters.bin.
 
 With --icons, only icons.txt is written (pure Python, no external dependencies).
-With FOLDER, both icons.txt and letters.bin are written (needs fonttools)."""
+With FOLDER, both icons.txt and raw uncompressed letters.bin are written (needs fonttools);
+the enclosing JAR's ZIP deflate compresses letters.bin natively."""
 
 import functools
-import gzip
 import math
 import re
 import struct
@@ -328,7 +328,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "icons.txt").write_text("\n".join(icons()) + "\n")
     if len(sys.argv) > 1 and sys.argv[1] != "--icons":
-        (OUT / "letters.bin").write_bytes(gzip.compress(letters(Path(sys.argv[1])), mtime=0))
+        (OUT / "letters.bin").write_bytes(letters(Path(sys.argv[1])))
 
 
 if __name__ == "__main__":

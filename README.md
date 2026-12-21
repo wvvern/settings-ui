@@ -24,7 +24,7 @@ Page.of(Block.card(
     Row.of(Text.of("lamps.opacity"), Control.slider(opacity, 0, 100, Text::percent))));
 ```
 
-3. Wire `SettingsMenu`: call `withKey` from an options-load mixin, `join` on startup, `tick` on every client tick, and `screen` for your Mod Menu / mods-list config button.
+3. Wire `SettingsMenu`: call `withKey` from an options-load mixin, `share` with your loader's shared map (`FabricLoader.getInstance().getObjectShare()` on Fabric, `MixinService.getGlobalPropertyService()` on NeoForge/Forge; legacy 1.8.9/1.12.2 uses `Launch.blackboard` automatically), `GameSurface.renderState` (on 1.21.6+) with a Mixin `@Accessor("guiRenderState")`, `join` on startup, `tick` on every client tick, and `screen` for your Mod Menu / mods-list config button.
 4. Add your UI strings to your language files.
 
 See [Gallery](core/src/harness/java/dev/settingsui/harness/Gallery.java) for a demo covering every control and layout block.

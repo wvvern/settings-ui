@@ -209,7 +209,14 @@ class MeetingTest {
     }
 
     @Test
-    void allCopiesGetTheSamePlace() throws Exception {
+    void allCopiesGetTheSamePlace() {
         assertSame(SharedPlace.mods(), SharedPlace.mods());
+        Map<Object, Object> shared = new ConcurrentHashMap<>();
+        try {
+            SharedPlace.use(shared);
+            assertSame(shared, SharedPlace.mods());
+        } finally {
+            SharedPlace.use(null);
+        }
     }
 }

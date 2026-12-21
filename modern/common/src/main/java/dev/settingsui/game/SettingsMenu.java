@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.settingsui.api.InstalledMod;
 import dev.settingsui.internal.meet.Family;
 import dev.settingsui.internal.meet.KeyPress;
+import dev.settingsui.internal.meet.SharedPlace;
 import dev.settingsui.internal.menu.Host;
 import dev.settingsui.internal.port.MouseButtons;
 import net.minecraft.client.KeyMapping;
@@ -12,6 +13,7 @@ import net.minecraft.client.Options;
 import net.minecraft.client.gui.screens.Screen;
 
 import java.util.Arrays;
+import java.util.Map;
 import java.util.function.BiConsumer;
 
 public final class SettingsMenu {
@@ -23,6 +25,12 @@ public final class SettingsMenu {
     private static Throwable problem;
 
     private SettingsMenu() {}
+
+    /** Key under which this mod family shares its menu registry with sibling mods. */
+    public static String shareKey() { return SharedPlace.KEY; }
+
+    /** Installs the loader-provided cross-mod registry map before the first client tick. */
+    public static void share(Map<Object, Object> place) { SharedPlace.use(place); }
 
     public static KeyMapping[] withKey(KeyMapping[] keys) {
         try {
