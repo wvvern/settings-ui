@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Add `Row.italic()` backed by vector oblique glyph shear in `Letters.draw`.
+
 ## 0.2.1
 
 - Replace JMX MBean cross-mod sharing with loader-provided shared registries (`FabricLoader.getObjectShare()` on Fabric/Quilt, Mixin `IGlobalPropertyService` on NeoForge/Modern Forge, and `Launch.blackboard` on Legacy Forge).

@@ -123,4 +123,28 @@ class RowTest {
         menu.home().click("other/row");
         assertTrue(other.isOn());
     }
+
+    @Test
+    void anItalicRowDrawsDistinctPixelsFromAnUprightRow() {
+        for (boolean chosen : new boolean[]{false, true}) {
+            TestMenu upright = new TestMenu(folder, 1280, 720, 2,
+                mod(path -> Page.of(Block.list(Arrays.asList(Row.of(Text.data("Sample")).chosen(chosen))))));
+            upright.open("mod");
+            upright.time += 200;
+            upright.frame();
+            TestMenu italic = new TestMenu(folder, 1280, 720, 2,
+                mod(path -> Page.of(Block.list(Arrays.asList(Row.of(Text.data("Sample")).chosen(chosen).italic())))));
+            italic.open("mod");
+            italic.time += 200;
+            italic.frame();
+            Hit hit = upright.menu().state.hit("Sample/row");
+            int diffs = 0;
+            for (int y = (int) hit.y; y < (int) (hit.y + hit.h); y++) {
+                for (int x = (int) hit.x; x < (int) (hit.x + 260); x++) {
+                    if (upright.pixel(x, y) != italic.pixel(x, y)) diffs++;
+                }
+            }
+            assertTrue(diffs > 20, "chosen=" + chosen);
+        }
+    }
 }
