@@ -25,7 +25,7 @@ Add unit tests for new logic. Before pushing:
 python3 tools/lint.py && python3 tools/api.py
 python3 -m unittest discover -s tools/tests -t .
 ruff check --config tools/ruff.toml tools && ruff format --check --config tools/ruff.toml tools
-(cd modern && ./gradlew --configure-on-demand :common:26.3:compileJava)
+(cd modern && ./gradlew --configure-on-demand :common:26.4:compileJava)
 (cd legacy && ./gradlew :1.8.9:compileJava)
 ```
 

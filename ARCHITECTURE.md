@@ -5,7 +5,7 @@ Mods declare immutable page trees; the library handles layout, rendering, and in
 | Folder | Contents |
 |--------|----------|
 | `core/` | Full UI engine in plain Java 8, with no Minecraft or loader imports |
-| `modern/` | Adapter for 1.16.5 to 26.3, built with Stonecutter |
+| `modern/` | Adapter for 1.16.5 to 26.4, built with Stonecutter |
 | `legacy/` | Adapter for Forge 1.8.9 and 1.12.2 |
 | `tools/` | Lint, API checks, and `sync.py` (vendors the library into mods) |
 

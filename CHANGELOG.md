@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Support Minecraft 26.4 and 26.4.1.
+
 ## 0.3.0
 
 - Add `Row.italic()` backed by vector oblique glyph shear in `Letters.draw`.
