@@ -16,3 +16,4 @@
 | `26.1` | `GuiGraphicsExtractor`, `extractRenderState` and `extractBackground`, `addGuiElement`, `text`; an input method works only between `startTextInput` and `stopTextInput`, and shows what it composes through `preeditUpdated` |
 | `26.2` | The open screen belongs to `Gui`; `writeToTexture` takes a whole picture |
 | `26.3` | Letters come only between `startTextInput` and `stopTextInput`, which have an owner; `RenderPipeline` moved; `isKeyDown` without a window; the buttons of the mouse come from SDL |
+| `26.4` | `TextureResources` replaces `DynamicTexture`, `GuiPipeline` and `RenderPassLayout` replace bare `RenderPipeline` passes, `NativeImage.writeToGpuTexture`, `MouseHandler.getScaledXPos`, `Screen.extractRenderState` and `extractBackground` drop mouse and tick arguments |
